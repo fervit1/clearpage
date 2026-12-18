@@ -1,0 +1,35 @@
+{
+ "version": 1797612103,
+ "lists": {
+  "ads": {
+   "file": "ads.json",
+   "sha256": "0bcda526abc1ea36947e9d2d34a3ac6e250138bccdf13febfdeb7e15b75c15e4",
+   "rules": 65469,
+   "bytes": 7567289,
+   "sources": [
+    "ClearPage",
+    "EasyList"
+   ]
+  },
+  "annoyances": {
+   "file": "annoyances.json",
+   "sha256": "bcb00779513d99bb1f4f25ee982d5c2a156b6c62ece4646415f1a034121f0dc1",
+   "rules": 34410,
+   "bytes": 5258506,
+   "sources": [
+    "ClearPage",
+    "Fanboy's Annoyance List"
+   ]
+  },
+  "privacy": {
+   "file": "privacy.json",
+   "sha256": "cb8f4a7819a04b7391a77f8e5d7d9d79304c5af0898b332f645561ee4952c0de",
+   "rules": 57044,
+   "bytes": 6225445,
+   "sources": [
+    "ClearPage",
+    "EasyPrivacy"
+   ]
+  }
+ }
+}
