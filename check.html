@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearPage – Check</title>
+<style>
+  :root { --bg:#f2f2f7; --card:#fff; --text:#1d1d1f; --sub:#6e6e73; --ok:#34c759; --bad:#ff9500; --tint:#0a84ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000; --card:#1c1c1e; --text:#f5f5f7; --sub:#98989d; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.45 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 28px 18px 48px; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .lead { color: var(--sub); margin: 0 0 22px; }
+  .card { background: var(--card); border-radius: 16px; overflow: hidden; }
+  .row { display: flex; gap: 14px; padding: 14px 16px; align-items: flex-start; }
+  .row + .row { border-top: 1px solid rgba(128,128,128,.2); }
+  .dot { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; background: #c7c7cc; }
+  .ok .dot { background: var(--ok); }
+  .bad .dot { background: var(--bad); }
+  .name { font-weight: 600; }
+  .info { color: var(--sub); font-size: 15px; margin-top: 2px; }
+  .help { background: var(--card); border-radius: 16px; padding: 16px; margin-top: 18px; }
+  .help h2 { font-size: 17px; margin: 0 0 8px; }
+  .help ol { margin: 0; padding-left: 22px; }
+  .help li + li { margin-top: 6px; }
+  .all { text-align: center; padding: 18px 0 4px; font-size: 20px; font-weight: 700; color: var(--ok); }
+  .paused { background: var(--bad); color: #fff; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
+  a.button { display: block; text-align: center; margin-top: 22px; padding: 14px; border-radius: 14px; background: var(--tint); color: #fff; font-weight: 600; text-decoration: none; }
+  [hidden] { display: none !important; }
+  /* Bait elements: ClearPage's own lists hide them when the blockers are on. */
+  .bait { position: absolute; left: -9999px; top: 0; width: 10px; height: 10px; }
+</style>
+</head>
+<body>
+<!-- Matched by generic rules in the ClearPage lists (ads, annoyances). -->
+<div class="bait adsbygoogle" id="bait-ads"></div>
+<div class="bait cc-window" id="bait-plus"></div>
+<main>
+  <h1 data-t="title">ClearPage check</h1>
+  <p class="lead" data-t="lead">This page shows which parts of ClearPage are working in this browser.</p>
+  <div class="paused" id="paused" hidden data-t="paused">ClearPage is paused. Resume it in the app or from the widget.</div>
+  <div class="card">
+    <div class="row" id="r-main"><div class="dot">…</div><div><div class="name">ClearPage</div><div class="info"></div></div></div>
+    <div class="row" id="r-plus"><div class="dot">…</div><div><div class="name">ClearPage Plus</div><div class="info"></div></div></div>
+    <div class="row" id="r-web"><div class="dot">…</div><div><div class="name">ClearPage Web</div><div class="info"></div></div></div>
+  </div>
+  <div class="all" id="all" hidden data-t="all">Everything works ✓</div>
+  <div class="help" id="help-web" hidden>
+    <h2 data-t="webTitle">Allow ClearPage Web</h2>
+    <ol id="web-steps"></ol>
+  </div>
+  <div class="help" id="help-blockers" hidden>
+    <h2 data-t="blTitle">Turn on the blockers</h2>
+    <p id="bl-text" style="margin:0"></p>
+  </div>
+  <a class="button" href="clearpage://setup" data-t="back">Back to ClearPage</a>
+</main>
+<script>
+(() => {
+  const L = {
+    en: { title:"ClearPage check", lead:"This page shows which parts of ClearPage are working in this browser.",
+      paused:"ClearPage is paused. Resume it in the app or from the widget.", all:"Everything works ✓",
+      webTitle:"Allow ClearPage Web", blTitle:"Turn on the blockers", back:"Back to ClearPage",
+      on:"Working", off:"Off in Safari settings", unknown:"Can't check yet",
+      mainInfo:"Blocks ads.", plusInfo:"Blocks trackers and cookie banners, and runs your own rules.",
+      plusFree:"On. Trackers and cookie banners need ClearPage Premium.", webInfo:"Videos, cookie answers, element picker.",
+      webOff:"Not allowed on this site yet.",
+      iosWeb:["Tap <b>⋯</b> next to the address bar (or the <b>puzzle</b> icon), then <b>Extensions</b>.","Tap <b>ClearPage Web</b> and choose <b>Always Allow on Every Website</b>.","This page updates by itself."],
+      macWeb:["Click the <b>ClearPage Web</b> button in Safari's toolbar.","Choose <b>Always Allow on Every Website</b>.","This page updates by itself."],
+      iosBl:"Open Settings › Apps › Safari › Extensions and turn on ClearPage and ClearPage Plus.",
+      macBl:"Open Safari › Settings › Extensions and tick ClearPage and ClearPage Plus." },
+    it: { title:"Verifica ClearPage", lead:"Questa pagina mostra quali parti di ClearPage funzionano in questo browser.",
+      paused:"ClearPage è in pausa. Riattivalo dall'app o dal widget.", all:"Funziona tutto ✓",
+      webTitle:"Consenti ClearPage Web", blTitle:"Attiva i blocchi", back:"Torna a ClearPage",
+      on:"Funziona", off:"Spento nelle impostazioni di Safari", unknown:"Non ancora verificabile",
+      mainInfo:"Blocca la pubblicità.", plusInfo:"Blocca tracker e banner dei cookie, e applica le tue regole.",
+      plusFree:"Attivo. Tracker e banner dei cookie richiedono ClearPage Premium.", webInfo:"Video, risposte ai cookie, selettore di elementi.",
+      webOff:"Non ancora consentito su questo sito.",
+      iosWeb:["Tocca <b>⋯</b> accanto alla barra degli indirizzi (o l'icona del <b>puzzle</b>), poi <b>Estensioni</b>.","Tocca <b>ClearPage Web</b> e scegli <b>Consenti sempre su tutti i siti web</b>.","Questa pagina si aggiorna da sola."],
+      macWeb:["Clicca il pulsante <b>ClearPage Web</b> nella barra di Safari.","Scegli <b>Consenti sempre su tutti i siti web</b>.","Questa pagina si aggiorna da sola."],
+      iosBl:"Apri Impostazioni › App › Safari › Estensioni e attiva ClearPage e ClearPage Plus.",
+      macBl:"Apri Safari › Impostazioni › Estensioni e seleziona ClearPage e ClearPage Plus." },
+    de: { title:"ClearPage-Check", lead:"Diese Seite zeigt, welche Teile von ClearPage in diesem Browser funktionieren.",
+      paused:"ClearPage ist pausiert. Setze es in der App oder im Widget fort.", all:"Alles funktioniert ✓",
+      webTitle:"ClearPage Web erlauben", blTitle:"Blocker einschalten", back:"Zurück zu ClearPage",
+      on:"Funktioniert", off:"In den Safari-Einstellungen aus", unknown:"Noch nicht prüfbar",
+      mainInfo:"Blockiert Werbung.", plusInfo:"Blockiert Tracker und Cookie-Banner und wendet deine Regeln an.",
+      plusFree:"An. Tracker und Cookie-Banner brauchen ClearPage Premium.", webInfo:"Videos, Cookie-Antworten, Elementauswahl.",
+      webOff:"Auf dieser Website noch nicht erlaubt.",
+      iosWeb:["Tippe neben der Adressleiste auf <b>⋯</b> (oder das <b>Puzzle</b>-Symbol), dann auf <b>Erweiterungen</b>.","Tippe auf <b>ClearPage Web</b> und wähle <b>Auf allen Websites immer erlauben</b>.","Diese Seite aktualisiert sich selbst."],
+      macWeb:["Klicke in der Safari-Symbolleiste auf <b>ClearPage Web</b>.","Wähle <b>Auf allen Websites immer erlauben</b>.","Diese Seite aktualisiert sich selbst."],
+      iosBl:"Öffne Einstellungen › Apps › Safari › Erweiterungen und schalte ClearPage und ClearPage Plus ein.",
+      macBl:"Öffne Safari › Einstellungen › Erweiterungen und markiere ClearPage und ClearPage Plus." },
+    es: { title:"Comprobación de ClearPage", lead:"Esta página muestra qué partes de ClearPage funcionan en este navegador.",
+      paused:"ClearPage está en pausa. Reanúdalo en la app o desde el widget.", all:"Todo funciona ✓",
+      webTitle:"Permite ClearPage Web", blTitle:"Activa los bloqueadores", back:"Volver a ClearPage",
+      on:"Funciona", off:"Desactivado en los ajustes de Safari", unknown:"Aún no se puede comprobar",
+      mainInfo:"Bloquea anuncios.", plusInfo:"Bloquea rastreadores y avisos de cookies, y aplica tus reglas.",
+      plusFree:"Activado. Rastreadores y avisos de cookies necesitan ClearPage Premium.", webInfo:"Vídeos, respuestas a cookies, selector de elementos.",
+      webOff:"Todavía no está permitido en este sitio.",
+      iosWeb:["Toca <b>⋯</b> junto a la barra de direcciones (o el icono de <b>pieza de puzle</b>) y luego <b>Extensiones</b>.","Toca <b>ClearPage Web</b> y elige <b>Permitir siempre en todos los sitios web</b>.","Esta página se actualiza sola."],
+      macWeb:["Haz clic en el botón <b>ClearPage Web</b> de la barra de Safari.","Elige <b>Permitir siempre en todos los sitios web</b>.","Esta página se actualiza sola."],
+      iosBl:"Abre Ajustes › Apps › Safari › Extensiones y activa ClearPage y ClearPage Plus.",
+      macBl:"Abre Safari › Ajustes › Extensiones y marca ClearPage y ClearPage Plus." },
+    fr: { title:"Vérification ClearPage", lead:"Cette page montre quelles parties de ClearPage fonctionnent dans ce navigateur.",
+      paused:"ClearPage est en pause. Réactivez-le dans l'app ou depuis le widget.", all:"Tout fonctionne ✓",
+      webTitle:"Autorisez ClearPage Web", blTitle:"Activez les bloqueurs", back:"Revenir à ClearPage",
+      on:"Fonctionne", off:"Désactivé dans les réglages de Safari", unknown:"Pas encore vérifiable",
+      mainInfo:"Bloque les publicités.", plusInfo:"Bloque les traqueurs et les bannières de cookies, et applique vos règles.",
+      plusFree:"Activé. Traqueurs et bannières de cookies nécessitent ClearPage Premium.", webInfo:"Vidéos, réponses aux cookies, sélecteur d'éléments.",
+      webOff:"Pas encore autorisé sur ce site.",
+      iosWeb:["Touchez <b>⋯</b> à côté de la barre d'adresse (ou l'icône <b>puzzle</b>), puis <b>Extensions</b>.","Touchez <b>ClearPage Web</b> et choisissez <b>Toujours autoriser sur tous les sites web</b>.","Cette page se met à jour toute seule."],
+      macWeb:["Cliquez sur le bouton <b>ClearPage Web</b> dans la barre de Safari.","Choisissez <b>Toujours autoriser sur tous les sites web</b>.","Cette page se met à jour toute seule."],
+      iosBl:"Ouvrez Réglages › Apps › Safari › Extensions et activez ClearPage et ClearPage Plus.",
+      macBl:"Ouvrez Safari › Réglages › Extensions et cochez ClearPage et ClearPage Plus." },
+    pt: { title:"Verificação do ClearPage", lead:"Esta página mostra quais partes do ClearPage funcionam neste navegador.",
+      paused:"O ClearPage está pausado. Retome no app ou pelo widget.", all:"Tudo funciona ✓",
+      webTitle:"Permita o ClearPage Web", blTitle:"Ative os bloqueadores", back:"Voltar ao ClearPage",
+      on:"Funcionando", off:"Desativado nos ajustes do Safari", unknown:"Ainda não dá para verificar",
+      mainInfo:"Bloqueia anúncios.", plusInfo:"Bloqueia rastreadores e avisos de cookies, e aplica suas regras.",
+      plusFree:"Ativado. Rastreadores e avisos de cookies precisam do ClearPage Premium.", webInfo:"Vídeos, respostas a cookies, seletor de elementos.",
+      webOff:"Ainda não permitido neste site.",
+      iosWeb:["Toque em <b>⋯</b> ao lado da barra de endereço (ou no ícone de <b>quebra-cabeça</b>) e depois em <b>Extensões</b>.","Toque em <b>ClearPage Web</b> e escolha <b>Sempre Permitir em Todos os Sites</b>.","Esta página se atualiza sozinha."],
+      macWeb:["Clique no botão <b>ClearPage Web</b> na barra do Safari.","Escolha <b>Sempre Permitir em Todos os Sites</b>.","Esta página se atualiza sozinha."],
+      iosBl:"Abra Ajustes › Apps › Safari › Extensões e ative ClearPage e ClearPage Plus.",
+      macBl:"Abra Safari › Ajustes › Extensões e marque ClearPage e ClearPage Plus." },
+    ja: { title:"ClearPage チェック", lead:"このブラウザで ClearPage のどの機能が動作しているかを表示します。",
+      paused:"ClearPage は一時停止中です。アプリかウィジェットから再開してください。", all:"すべて動作しています ✓",
+      webTitle:"ClearPage Web を許可", blTitle:"ブロッカーをオンにする", back:"ClearPage に戻る",
+      on:"動作中", off:"Safari の設定でオフ", unknown:"まだ確認できません",
+      mainInfo:"広告をブロック。", plusInfo:"トラッカーと Cookie バナーをブロックし、独自ルールを適用。",
+      plusFree:"オン。トラッカーと Cookie バナーには ClearPage Premium が必要です。", webInfo:"動画、Cookie への応答、要素の選択。",
+      webOff:"このサイトではまだ許可されていません。",
+      iosWeb:["アドレスバーの横の <b>⋯</b>（または<b>パズル</b>アイコン）をタップし、<b>機能拡張</b>をタップします。","<b>ClearPage Web</b> をタップし、<b>すべての Web サイトで常に許可</b>を選びます。","このページは自動で更新されます。"],
+      macWeb:["Safari のツールバーの <b>ClearPage Web</b> ボタンをクリックします。","<b>すべての Web サイトで常に許可</b>を選びます。","このページは自動で更新されます。"],
+      iosBl:"設定 › アプリ › Safari › 機能拡張 を開き、ClearPage と ClearPage Plus をオンにします。",
+      macBl:"Safari › 設定 › 機能拡張 を開き、ClearPage と ClearPage Plus にチェックを入れます。" },
+    ko: { title:"ClearPage 확인", lead:"이 브라우저에서 ClearPage의 어떤 기능이 작동하는지 보여 줍니다.",
+      paused:"ClearPage가 일시 정지되었습니다. 앱이나 위젯에서 다시 시작하세요.", all:"모두 작동합니다 ✓",
+      webTitle:"ClearPage Web 허용", blTitle:"차단기 켜기", back:"ClearPage로 돌아가기",
+      on:"작동 중", off:"Safari 설정에서 꺼짐", unknown:"아직 확인할 수 없음",
+      mainInfo:"광고를 차단합니다.", plusInfo:"추적기와 쿠키 배너를 차단하고 나만의 규칙을 적용합니다.",
+      plusFree:"켜짐. 추적기와 쿠키 배너 차단에는 ClearPage Premium이 필요합니다.", webInfo:"동영상, 쿠키 응답, 요소 선택.",
+      webOff:"이 사이트에서 아직 허용되지 않았습니다.",
+      iosWeb:["주소 막대 옆의 <b>⋯</b>(또는 <b>퍼즐</b> 아이콘)를 탭한 다음 <b>확장 프로그램</b>을 탭합니다.","<b>ClearPage Web</b>을 탭하고 <b>모든 웹 사이트에서 항상 허용</b>을 선택합니다.","이 페이지는 자동으로 업데이트됩니다."],
+      macWeb:["Safari 도구 막대의 <b>ClearPage Web</b> 버튼을 클릭합니다.","<b>모든 웹 사이트에서 항상 허용</b>을 선택합니다.","이 페이지는 자동으로 업데이트됩니다."],
+      iosBl:"설정 › 앱 › Safari › 확장 프로그램을 열고 ClearPage와 ClearPage Plus를 켭니다.",
+      macBl:"Safari › 설정 › 확장 프로그램을 열고 ClearPage와 ClearPage Plus를 체크합니다." },
+    zh: { title:"ClearPage 检查", lead:"此页面显示 ClearPage 的哪些部分在此浏览器中正常工作。",
+      paused:"ClearPage 已暂停。请在 App 或小组件中恢复。", all:"一切正常 ✓",
+      webTitle:"允许 ClearPage Web", blTitle:"打开拦截器", back:"返回 ClearPage",
+      on:"正常工作", off:"在 Safari 浏览器设置中已关闭", unknown:"暂时无法检查",
+      mainInfo:"拦截广告。", plusInfo:"拦截追踪器和 Cookie 横幅，并应用你的规则。",
+      plusFree:"已打开。拦截追踪器和 Cookie 横幅需要 ClearPage Premium。", webInfo:"视频、Cookie 应答、元素选择器。",
+      webOff:"尚未在此网站上允许。",
+      iosWeb:["轻点地址栏旁的 <b>⋯</b>（或<b>拼图</b>图标），然后轻点<b>扩展</b>。","轻点 <b>ClearPage Web</b>，选择<b>在所有网站上始终允许</b>。","此页面会自动更新。"],
+      macWeb:["点按 Safari 浏览器工具栏中的 <b>ClearPage Web</b> 按钮。","选择<b>在所有网站上始终允许</b>。","此页面会自动更新。"],
+      iosBl:"打开 设置 › App › Safari 浏览器 › 扩展，打开 ClearPage 和 ClearPage Plus。",
+      macBl:"打开 Safari 浏览器 › 设置 › 扩展，勾选 ClearPage 和 ClearPage Plus。" },
+  };
+  const lang = (navigator.language || "en").toLowerCase();
+  const T = L[lang.slice(0, 2)] || L.en;
+  document.documentElement.lang = lang.slice(0, 2);
+  document.querySelectorAll("[data-t]").forEach((el) => { if (T[el.dataset.t]) el.textContent = T[el.dataset.t]; });
+  document.title = T.title;
+  const isMac = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2;
+
+  const hidden = (id) => getComputedStyle(document.getElementById(id)).display === "none";
+
+  function setRow(id, state, info) {
+    const row = document.getElementById(id);
+    row.className = "row " + (state === true ? "ok" : state === false ? "bad" : "");
+    row.querySelector(".dot").textContent = state === true ? "✓" : state === false ? "!" : "?";
+    row.querySelector(".info").textContent = info;
+  }
+
+  function render() {
+    let s = {};
+    try { s = JSON.parse(document.documentElement.dataset.clearpage || "{}"); } catch (_) {}
+    const web = s.web === true;
+    // The blockers: prefer what the app reports, else look at the bait elements.
+    const main = typeof s.main === "boolean" ? s.main : hidden("bait-ads");
+    let plus = typeof s.plus === "boolean" ? s.plus : (hidden("bait-plus") ? true : null);
+
+    document.getElementById("paused").hidden = !s.paused;
+    setRow("r-main", s.paused ? false : main, main ? T.on + " · " + T.mainInfo : T.off);
+    setRow("r-plus", s.paused ? false : plus,
+      plus === true ? (s.premium === false ? T.plusFree : T.on + " · " + T.plusInfo)
+      : plus === false ? T.off : T.unknown);
+    setRow("r-web", web, web ? T.on + " · " + T.webInfo : T.webOff);
+
+    const steps = document.getElementById("web-steps");
+    steps.innerHTML = (isMac ? T.macWeb : T.iosWeb).map((x) => "<li>" + x + "</li>").join("");
+    document.getElementById("help-web").hidden = web;
+    document.getElementById("help-blockers").hidden = main && plus !== false;
+    document.getElementById("bl-text").textContent = isMac ? T.macBl : T.iosBl;
+    document.getElementById("all").hidden = !(web && main && plus === true && !s.paused);
+  }
+
+  window.addEventListener("clearpage-status", render);
+  // Coming back from Settings: ask ClearPage Web again.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) window.dispatchEvent(new Event("clearpage-ask"));
+    setTimeout(render, 400);
+  });
+  render();
+  setTimeout(render, 600);
+})();
+</script>
+</body>
+</html>
