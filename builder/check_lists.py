@@ -15,8 +15,8 @@ import sys
 from pathlib import Path
 
 LIMIT = 150_000
-MAIN_ROOM = 100        # "Always use HTTPS" rules + allowed sites, added by the app
-PLUS_ROOM = 10_000     # the user's own rules, added by the app
+APP_LIMIT = 149_000    # what the app gives Safari (RuleCompiler.maxRules)
+ROOM = 6_000           # "Always use HTTPS", allowed sites, the user's own rules, one regional list
 MIN_RATIO = 0.7        # a list may not lose more than 30% of its rules at once
 
 new_dir, old_dir = Path(sys.argv[1]), Path(sys.argv[2])
@@ -39,13 +39,16 @@ for key, entry in new.items():
     print(f"{key}: {before} -> {entry['rules']} rules")
 
 rules = lambda k: new.get(k, {}).get("rules", 0)
-main = rules("ads") + sum(e["rules"] for k, e in new.items() if k.startswith("region-")) + MAIN_ROOM
-plus = rules("privacy") + rules("annoyances") + PLUS_ROOM
-print(f"ClearPage blocker, every language on: {main} rules; ClearPage Plus: {plus} rules")
-if main > LIMIT:
-    errors.append(f"ClearPage blocker would have {main} rules, over {LIMIT}")
-if plus > LIMIT:
-    errors.append(f"ClearPage Plus would have {plus} rules, over {LIMIT}")
+# One content blocker for everything. Ads and the regional lists are never
+# trimmed by the app, so together they must fit. Trackers and annoyances are
+# trimmed when needed, but with no regional list they should fit whole.
+fixed = rules("ads") + sum(e["rules"] for k, e in new.items() if k.startswith("region-"))
+usual = rules("ads") + rules("privacy") + rules("annoyances") + ROOM
+print(f"ClearPage blocker: ads + every language {fixed} rules; ads + trackers + annoyances + room {usual}")
+if fixed > APP_LIMIT:
+    errors.append(f"Ads and regional lists would have {fixed} rules, over {APP_LIMIT}")
+if usual > APP_LIMIT:
+    errors.append(f"Ads, trackers and annoyances would have {usual} rules, over {APP_LIMIT}")
 
 if errors:
     print("\n".join("ERROR " + e for e in errors))
