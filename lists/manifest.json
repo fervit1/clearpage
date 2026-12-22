@@ -1,11 +1,11 @@
 {
- "version": 1797892126,
+ "version": 1797930962,
  "lists": {
   "ads": {
    "file": "ads.json",
-   "sha256": "65d3d68bc023e41f9e1ada9120eecff59469c6f7f2623b72c868e5f78d614e5e",
-   "rules": 66871,
-   "bytes": 7713867,
+   "sha256": "d721d65e7aace058a12ac48af10d4d2110671898f76daa25b42ebc304e4e41c4",
+   "rules": 67032,
+   "bytes": 7730684,
    "sources": [
     "ClearPage",
     "EasyList",
@@ -14,9 +14,9 @@
   },
   "annoyances": {
    "file": "annoyances.json",
-   "sha256": "4bd3954ec01a517913be50ba30f96cc61b608e8eb9fae06fcf514ad5a825f7ce",
-   "rules": 34424,
-   "bytes": 5260478,
+   "sha256": "b7eb105edad13db615dc10be996256fc8849c1b1de9682d626046acedcdde16e",
+   "rules": 34443,
+   "bytes": 5263045,
    "sources": [
     "ClearPage",
     "Fanboy's Annoyance List"
@@ -24,9 +24,9 @@
   },
   "privacy": {
    "file": "privacy.json",
-   "sha256": "7c5f2c14384b95ca0ad8fb95982f8e91c87c8cb327460faa575be77e2176c5f9",
-   "rules": 57075,
-   "bytes": 6228636,
+   "sha256": "f0fd7990bce5cbe4d7548a56f86a047e66c222a58864a678d78cd89da42a0a54",
+   "rules": 57087,
+   "bytes": 6230113,
    "sources": [
     "ClearPage",
     "EasyPrivacy"
@@ -79,9 +79,9 @@
   },
   "region-zh": {
    "file": "region-zh.json",
-   "sha256": "02661b94f03d86c1ef6ca520d0c1112927c18ba8c2052c913a477de1f25350de",
-   "rules": 13588,
-   "bytes": 1602532,
+   "sha256": "4d059702f134e650c5aa41198ee3e0b0a424ab75ce809e7947b8a11453769f3e",
+   "rules": 13594,
+   "bytes": 1603119,
    "sources": [
     "EasyList China"
    ]
