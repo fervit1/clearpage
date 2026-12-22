@@ -1,0 +1,62 @@
+! ClearPage — Annoyances (Premium): cookie banners, app banners, push prompts.
+! Same syntax as ads.txt. Only hide containers, never <html> or <body>:
+! hiding those blanks the page.
+
+! --- Consent platforms
+##.fc-consent-root
+##.fc-dialog-overlay
+###onetrust-banner-sdk
+###onetrust-consent-sdk
+##.onetrust-pc-dark-filter
+###CybotCookiebotDialog
+###CybotCookiebotDialogBodyUnderlay
+###usercentrics-root
+###didomi-host
+###qc-cmp2-container
+##.qc-cmp2-container
+###truste-consent-track
+##.truste_box_overlay
+###consent_blackbar
+##.cc-window
+##.cc-banner
+###cookie-law-info-bar
+##.cky-consent-container
+##.cky-overlay
+###cmplz-cookiebanner-container
+##.cmplz-cookiebanner
+###iubenda-cs-banner
+##.iubenda-cs-container
+##[id^="sp_message_container_"]
+##.osano-cm-window
+###klaro
+##.klaro .cookie-modal
+###moove_gdpr_cookie_info_bar
+###catapult-cookie-bar
+###gdpr-cookie-message
+###cookie-banner
+##.cookie-banner
+###cookie-notice
+##.cookie-notice-container
+###BorlabsCookieBox
+##.borlabs-cookie
+###tarteaucitronRoot
+##.evidon-banner
+###_evidon_banner
+##.termly-styles-root
+
+! --- "Open in app" and smart banners
+##.smartbanner
+###smartbanner
+##.smart-banner
+##.branch-banner
+###branch-banner-iframe
+
+! --- Web push prompts
+cdn.onesignal.com
+onesignal.com
+pushengage.com
+pushcrew.com
+subscribers.com
+webpushr.com
+aswpsdkus.com
+izooto.com

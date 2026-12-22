@@ -1,0 +1,77 @@
+! ClearPage — Privacy (Premium): trackers and analytics.
+! Same syntax as ads.txt. Domain lines block third-party requests only,
+! so visiting the tracker's own site still works.
+
+! --- Analytics
+google-analytics.com
+googletagmanager.com
+analytics.google.com
+scorecardresearch.com
+quantcount.com
+hotjar.com
+hotjar.io
+mixpanel.com
+api.segment.io
+cdn.segment.com
+fullstory.com
+mouseflow.com
+crazyegg.com
+chartbeat.com
+chartbeat.net
+heapanalytics.com
+kissmetrics.com
+statcounter.com
+histats.com
+clarity.ms
+nr-data.net
+imrworldwide.com
+cdn.parsely.com
+mc.yandex.ru
+js.hs-analytics.net
+track.hubspot.com
+luckyorange.com
+smartlook.com
+contentsquare.net
+inspectlet.com
+amplitude.com
+newrelic.com
+
+! --- Social pixels
+/^[^:]+://+connect\.facebook\.net/.*/fbevents\.js/
+/^[^:]+://+([^:/]+\.)?facebook\.com/tr[/?]/
+bat.bing.com
+analytics.tiktok.com
+px.ads.linkedin.com
+snap.licdn.com
+analytics.twitter.com
+static.ads-twitter.com
+ads-twitter.com
+ct.pinterest.com
+tr.snapchat.com
+sc-static.net
+/^[^:]+://+([^:/]+\.)?redditstatic\.com/ads/
+alb.reddit.com
+
+! --- Data brokers, identity graphs, DMPs
+krxd.net
+demdex.net
+omtrdc.net
+everesttech.net
+rlcdn.com
+tapad.com
+agkn.com
+adsymptotic.com
+bounceexchange.com
+bouncex.net
+permutive.com
+permutive.app
+id5-sync.com
+liadm.com
+crwdcntrl.net
+exelator.com
+eyeota.net
+1rx.io
+zeotap.com
+lotame.com
+adsco.re
+tiqcdn.com

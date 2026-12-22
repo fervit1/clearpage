@@ -1,0 +1,158 @@
+! ClearPage — Ads (free tier)
+! Syntax (see Tools/build_rules.py):
+!   example.com              block third-party requests to the domain and its subdomains
+!   ##selector               hide elements on every site
+!   example.com##selector    hide elements on one site
+!   /regex/                  block any request whose URL matches (WebKit url-filter subset)
+!   ! comment
+
+! --- Google ad serving
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+adservice.google.com
+pagead2.googlesyndication.com
+googletagservices.com
+
+! --- Exchanges, SSPs, DSPs
+adnxs.com
+adsrvr.org
+amazon-adsystem.com
+criteo.com
+criteo.net
+pubmatic.com
+rubiconproject.com
+openx.net
+casalemedia.com
+indexww.com
+smartadserver.com
+adform.net
+yieldmo.com
+sharethrough.com
+triplelift.com
+3lift.com
+sovrn.com
+lijit.com
+media.net
+contextweb.com
+gumgum.com
+bidswitch.net
+smaato.net
+yieldlab.net
+adition.com
+33across.com
+sonobi.com
+emxdgt.com
+onetag-sys.com
+seedtag.com
+richaudience.com
+adkernel.com
+spotxchange.com
+spotx.tv
+springserve.com
+undertone.com
+kargo.com
+teads.tv
+improvedigital.com
+360yield.com
+adhese.com
+adscale.de
+ads.yahoo.com
+advertising.com
+adtech.de
+yieldone.com
+outbrainimg.com
+mathtag.com
+turn.com
+rfihub.com
+bluekai.com
+quantserve.com
+
+! --- Native / recommendation widgets
+taboola.com
+outbrain.com
+revcontent.com
+mgid.com
+zemanta.com
+content.ad
+nativo.com
+
+! --- Pop-under and aggressive networks
+propellerads.com
+popads.net
+popcash.net
+adcash.com
+exoclick.com
+juicyads.com
+adsterra.com
+hilltopads.net
+trafficjunky.net
+clickadu.com
+admaven.com
+ad-maven.com
+pushame.com
+
+! --- Video ad networks (not players)
+connatix.com
+primis.tech
+vidazoo.com
+aniview.com
+springserve.net
+
+! --- Verification / ad measurement
+moatads.com
+adsafeprotected.com
+doubleverify.com
+serving-sys.com
+flashtalking.com
+
+! --- Managed ad stacks
+adthrive.com
+adpushup.com
+
+! --- Generic ad slots
+##ins.adsbygoogle
+##.adsbygoogle
+##[id^="div-gpt-ad"]
+##[id^="google_ads_iframe"]
+##[id^="gpt-ad-"]
+##amp-ad
+##amp-embed[type="taboola"]
+##amp-embed[type="outbrain"]
+##.OUTBRAIN
+##.trc_rbox_container
+##[id^="taboola-"]
+##.adthrive-ad
+##.ezoic-ad
+##[data-ad-slot]
+##[data-google-query-id]
+##.mgid-container
+##[id^="rcjsload_"]
+
+! --- youtube.com page: ad slots and "Open app" prompts.
+! Content blockers need no per-site permission, so these work as soon as
+! the Ads blocker is on. Ads inside the video need ClearPage Web.
+youtube.com##ytd-ad-slot-renderer
+youtube.com##ytd-in-feed-ad-layout-renderer
+youtube.com##ytd-promoted-sparkles-web-renderer
+youtube.com##ytd-promoted-video-renderer
+youtube.com##ytd-display-ad-renderer
+youtube.com##ytd-banner-promo-renderer
+youtube.com##ytd-statement-banner-renderer
+youtube.com##ytd-companion-slot-renderer
+youtube.com##ytd-action-companion-ad-renderer
+youtube.com###masthead-ad
+youtube.com###player-ads
+youtube.com##ad-slot-renderer
+youtube.com##ytm-promoted-sparkles-web-renderer
+youtube.com##ytm-promoted-sparkles-text-search-renderer
+youtube.com##ytm-companion-ad-renderer
+youtube.com##ytm-companion-slot
+youtube.com##ytm-promoted-video-renderer
+youtube.com##ytm-rich-item-renderer:has(> ad-slot-renderer)
+youtube.com##ytd-rich-item-renderer:has(ytd-ad-slot-renderer)
+youtube.com##ytm-mealbar-promo-renderer
+youtube.com##ytm-app-promo-renderer
+youtube.com##a[href^="vnd.youtube:"]
+youtube.com##.mobile-topbar-header-sign-in-button:has(a[href^="vnd.youtube:"])
+youtube.com##ytm-button-renderer:has(> a[href^="vnd.youtube:"])
