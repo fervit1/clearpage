@@ -66,6 +66,8 @@ REGIONAL = {
 
 # Safari limit per content blocker extension (iOS 15+). Keep well below it.
 MAX_RULES = 150_000
+# Sites listed in one if-domain (site hiding rules grouped by selector).
+SITES_PER_RULE = 500
 SELECTORS_PER_RULE = 40
 
 DOMAIN_RE = re.compile(r"^(?=.{1,253}$)([a-z0-9-]{1,63}\.)+[a-z0-9-]{1,63}$")
@@ -356,11 +358,19 @@ def assemble(blocks, generic_hides, site_hides, hide_exceptions, exceptions):
         rules.append({"trigger": {"url-filter": ".*"},
                       "action": {"type": "css-display-none", "selector": ", ".join(plain[i:i + SELECTORS_PER_RULE])}})
 
+    # Site hiding. Many sites share exactly the same selectors (one cookie platform,
+    # one forum engine...): they get one rule with all those sites in if-domain.
+    # Saves tens of thousands of rules, so everything fits in one content blocker.
+    by_selectors = defaultdict(list)
     for site, selectors in sorted(site_hides.items()):
-        unique = list(dict.fromkeys(s for s in selectors if "*" + site not in hide_exceptions.get(s, ())))
-        for i in range(0, len(unique), SELECTORS_PER_RULE):
-            rules.append({"trigger": {"url-filter": ".*", "if-domain": ["*" + site]},
-                          "action": {"type": "css-display-none", "selector": ", ".join(unique[i:i + SELECTORS_PER_RULE])}})
+        unique = tuple(dict.fromkeys(s for s in selectors if "*" + site not in hide_exceptions.get(s, ())))
+        if unique:
+            by_selectors[unique].append("*" + site)
+    for selectors, sites in sorted(by_selectors.items(), key=lambda item: item[1][0]):
+        for j in range(0, len(sites), SITES_PER_RULE):
+            for i in range(0, len(selectors), SELECTORS_PER_RULE):
+                rules.append({"trigger": {"url-filter": ".*", "if-domain": sites[j:j + SITES_PER_RULE]},
+                              "action": {"type": "css-display-none", "selector": ", ".join(selectors[i:i + SELECTORS_PER_RULE])}})
 
     # Exceptions must come after what they cancel.
     rules.extend(exceptions)
