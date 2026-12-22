@@ -1,21 +1,22 @@
 {
- "version": 1797612103,
+ "version": 1797892126,
  "lists": {
   "ads": {
    "file": "ads.json",
-   "sha256": "0bcda526abc1ea36947e9d2d34a3ac6e250138bccdf13febfdeb7e15b75c15e4",
-   "rules": 65469,
-   "bytes": 7567289,
+   "sha256": "65d3d68bc023e41f9e1ada9120eecff59469c6f7f2623b72c868e5f78d614e5e",
+   "rules": 66871,
+   "bytes": 7713867,
    "sources": [
     "ClearPage",
-    "EasyList"
+    "EasyList",
+    "NoCoin"
    ]
   },
   "annoyances": {
    "file": "annoyances.json",
-   "sha256": "bcb00779513d99bb1f4f25ee982d5c2a156b6c62ece4646415f1a034121f0dc1",
-   "rules": 34410,
-   "bytes": 5258506,
+   "sha256": "4bd3954ec01a517913be50ba30f96cc61b608e8eb9fae06fcf514ad5a825f7ce",
+   "rules": 34424,
+   "bytes": 5260478,
    "sources": [
     "ClearPage",
     "Fanboy's Annoyance List"
@@ -23,12 +24,75 @@
   },
   "privacy": {
    "file": "privacy.json",
-   "sha256": "cb8f4a7819a04b7391a77f8e5d7d9d79304c5af0898b332f645561ee4952c0de",
-   "rules": 57044,
-   "bytes": 6225445,
+   "sha256": "7c5f2c14384b95ca0ad8fb95982f8e91c87c8cb327460faa575be77e2176c5f9",
+   "rules": 57075,
+   "bytes": 6228636,
    "sources": [
     "ClearPage",
     "EasyPrivacy"
+   ]
+  },
+  "region-it": {
+   "file": "region-it.json",
+   "sha256": "3e46e1808f7970c00f14daac26d9bc8a3a67c484abc969acceca178f450cbb9d",
+   "rules": 3953,
+   "bytes": 564940,
+   "sources": [
+    "EasyList Italy"
+   ]
+  },
+  "region-de": {
+   "file": "region-de.json",
+   "sha256": "52a0efa161cac52f26ccabddfac9e477440fc52ed58d81f64cf68628199b1ba7",
+   "rules": 4368,
+   "bytes": 682978,
+   "sources": [
+    "EasyList Germany"
+   ]
+  },
+  "region-fr": {
+   "file": "region-fr.json",
+   "sha256": "c7876ef53c9bfc6d5b9df385d0a3678fbd9f798bf32295dab304c1443f8abe1f",
+   "rules": 12294,
+   "bytes": 1478917,
+   "sources": [
+    "Liste FR"
+   ]
+  },
+  "region-es": {
+   "file": "region-es.json",
+   "sha256": "9aa697ce093b99648308c3221085e1ea17c1741fdda74f34fc75451b4f9a706f",
+   "rules": 2125,
+   "bytes": 325923,
+   "sources": [
+    "EasyList Spanish"
+   ]
+  },
+  "region-pt": {
+   "file": "region-pt.json",
+   "sha256": "f4d0a45724b7b487121929680186149bdceeec23a988a19b58274baefcbfc262",
+   "rules": 1075,
+   "bytes": 164892,
+   "sources": [
+    "EasyList Portuguese"
+   ]
+  },
+  "region-zh": {
+   "file": "region-zh.json",
+   "sha256": "02661b94f03d86c1ef6ca520d0c1112927c18ba8c2052c913a477de1f25350de",
+   "rules": 13588,
+   "bytes": 1602532,
+   "sources": [
+    "EasyList China"
+   ]
+  },
+  "region-ko": {
+   "file": "region-ko.json",
+   "sha256": "963ee7b54c8f3393a8b067666052e6649f43e4e6d3e131522bff9975c52d1b56",
+   "rules": 930,
+   "bytes": 136088,
+   "sources": [
+    "KoreanList"
    ]
   }
  }
